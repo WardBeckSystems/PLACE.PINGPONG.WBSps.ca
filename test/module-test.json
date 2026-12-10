@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "pingpong", "minModules": 3, "models": ["M456", "M456B", "M477"]}
+  ],
+  "api": [
+    {"path": "/api/pingpong", "keys": ["venue", "pick", "positions", "master"]}
+  ]
+}
