@@ -34,11 +34,11 @@ const TABLE_HALF_LENGTH = 1.37, TABLE_HALF_WIDTH = 0.7625, TABLE_HEIGHT = 0.76, 
 
 /** The PING PONG place. Why: the venue kit draws and pans from it. */
 export const PING_PONG = sport(SIZE, {
-  key: 'pingpong', name: 'PING PONG', camY: 9, z0: 9, hmax: 2.4, r: 0.32,
+  key: 'pingpong', name: 'PING PONG', cameraHeight: 9, cameraDepth: 9, hmax: 2.4, radius: 0.32,
   fit: [[-SIZE.A * 1.2, 0, SIZE.ZC], [SIZE.A * 1.2, 0, SIZE.ZC], [0, 3, SIZE.ZC + SIZE.B * 1.2], [0, 0, SIZE.ZC - SIZE.B * 1.1]],
   home: (positionIndex) => HOME[positionIndex % 16],
   drawFloor: (draw: Draw) => {
-    const { poly: polygon, c: colours } = draw;
+    const { polygon: polygon, colours: colours } = draw;
     // The seats of the crowd, the floor of the hall, the red floor of the court.
     boxStands(draw, SIZE, 1.06, 1.3, 4, 0.45);
     polygon(rect(0, SIZE.ZC, 2 * SIZE.A * 1.04, 2 * SIZE.B * 1.04), colours.floor);
