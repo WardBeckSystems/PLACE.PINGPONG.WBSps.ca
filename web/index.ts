@@ -20,33 +20,33 @@
 
 import { PlaceView } from '../../../../src/modules/venue/view';
 import type { Draw, V3 } from '../../../../src/modules/venue/set';
-import { sport, rect, line, listener, boxStands, type Size } from '../../../../src/modules/venue/sport';
+import { sport, rectangle, line, listener, boxStands, type Size } from '../../../../src/modules/venue/sport';
 
 /** The size of the place: drawing half sizes, centre and real metres. */
-const SIZE: Size = { A: 8, B: 6, ZC: 8, real: [8, 6] };
+const SIZE: Size = { halfAcross: 8, halfAhead: 6, centreAhead: 8, real: [8, 6] };
 /** The home positions, in pan coordinates. */
 const HOME: [number, number][] = [
   [-0.3, 0.17], [0.3, 0.17], [0, -0.15], [-0.55, 0.45], [0.55, 0.45], [-0.85, 0.2], [0.85, 0.2], [-0.85, -0.3],
   [0.85, -0.3], [-0.5, 0.82], [-0.17, 0.92], [0.17, 0.92], [0.5, 0.82], [-0.5, -0.82], [0, -0.9], [0.5, -0.82],
 ];
 /** The table: 2.74 × 1.525 m, 0.76 m high, its middle a little in front of the umpire. */
-const TABLE_HALF_LENGTH = 1.37, TABLE_HALF_WIDTH = 0.7625, TABLE_HEIGHT = 0.76, TABLE_DEPTH = SIZE.ZC + 1.0;
+const TABLE_HALF_LENGTH = 1.37, TABLE_HALF_WIDTH = 0.7625, TABLE_HEIGHT = 0.76, TABLE_DEPTH = SIZE.centreAhead + 1.0;
 
 /** The PING PONG place. Why: the venue kit draws and pans from it. */
 export const PING_PONG = sport(SIZE, {
   key: 'pingpong', name: 'PING PONG', cameraHeight: 9, cameraDepth: 9, hmax: 2.4, radius: 0.32,
-  fit: [[-SIZE.A * 1.2, 0, SIZE.ZC], [SIZE.A * 1.2, 0, SIZE.ZC], [0, 3, SIZE.ZC + SIZE.B * 1.2], [0, 0, SIZE.ZC - SIZE.B * 1.1]],
+  fit: [[-SIZE.halfAcross * 1.2, 0, SIZE.centreAhead], [SIZE.halfAcross * 1.2, 0, SIZE.centreAhead], [0, 3, SIZE.centreAhead + SIZE.halfAhead * 1.2], [0, 0, SIZE.centreAhead - SIZE.halfAhead * 1.1]],
   home: (positionIndex) => HOME[positionIndex % 16],
   drawFloor: (draw: Draw) => {
     const { polygon: polygon, colours: colours } = draw;
     // The seats of the crowd, the floor of the hall, the red floor of the court.
     boxStands(draw, SIZE, 1.06, 1.3, 4, 0.45);
-    polygon(rect(0, SIZE.ZC, 2 * SIZE.A * 1.04, 2 * SIZE.B * 1.04), colours.floor);
+    polygon(rectangle(0, SIZE.centreAhead, 2 * SIZE.halfAcross * 1.04, 2 * SIZE.halfAhead * 1.04), colours.floor);
     const courtWidth = 12, courtDepth = 7;
-    polygon(rect(0, SIZE.ZC, courtWidth, courtDepth), '#7a2c2c');
+    polygon(rectangle(0, SIZE.centreAhead, courtWidth, courtDepth), '#7a2c2c');
     // The barriers, low boards: the far one first, then the sides, then the near one.
     const wall = (wallStart: V3, wallEnd: V3) => polygon([wallStart, wallEnd, [wallEnd[0], 0.7, wallEnd[2]], [wallStart[0], 0.7, wallStart[2]]], colours.board, colours.edge);
-    const leftEdge = -courtWidth / 2, rightEdge = courtWidth / 2, nearEdge = SIZE.ZC - courtDepth / 2, farEdge = SIZE.ZC + courtDepth / 2;
+    const leftEdge = -courtWidth / 2, rightEdge = courtWidth / 2, nearEdge = SIZE.centreAhead - courtDepth / 2, farEdge = SIZE.centreAhead + courtDepth / 2;
     wall([leftEdge, 0, farEdge], [rightEdge, 0, farEdge]);
     wall([leftEdge, 0, nearEdge], [leftEdge, 0, farEdge]);
     wall([rightEdge, 0, nearEdge], [rightEdge, 0, farEdge]);
@@ -54,14 +54,14 @@ export const PING_PONG = sport(SIZE, {
     // The table: legs, the end panels, the blue top, its white edges and centre line, the net.
     for (const legAcross of [-TABLE_HALF_LENGTH + 0.2, TABLE_HALF_LENGTH - 0.2]) for (const legDepth of [-TABLE_HALF_WIDTH + 0.15, TABLE_HALF_WIDTH - 0.15]) line(draw, [[legAcross, 0, TABLE_DEPTH + legDepth], [legAcross, TABLE_HEIGHT, TABLE_DEPTH + legDepth]], '#222', 2);
     polygon([[-TABLE_HALF_LENGTH, TABLE_HEIGHT - 0.08, TABLE_DEPTH - TABLE_HALF_WIDTH], [TABLE_HALF_LENGTH, TABLE_HEIGHT - 0.08, TABLE_DEPTH - TABLE_HALF_WIDTH], [TABLE_HALF_LENGTH, TABLE_HEIGHT, TABLE_DEPTH - TABLE_HALF_WIDTH], [-TABLE_HALF_LENGTH, TABLE_HEIGHT, TABLE_DEPTH - TABLE_HALF_WIDTH]], '#14365f');
-    polygon(rect(0, TABLE_DEPTH, 2 * TABLE_HALF_LENGTH, 2 * TABLE_HALF_WIDTH, TABLE_HEIGHT), '#1d4f8f');
+    polygon(rectangle(0, TABLE_DEPTH, 2 * TABLE_HALF_LENGTH, 2 * TABLE_HALF_WIDTH, TABLE_HEIGHT), '#1d4f8f');
     const white = 'rgba(255,255,255,0.9)';
-    line(draw, rect(0, TABLE_DEPTH, 2 * TABLE_HALF_LENGTH, 2 * TABLE_HALF_WIDTH, TABLE_HEIGHT + 0.002), white, 1.2, true);
+    line(draw, rectangle(0, TABLE_DEPTH, 2 * TABLE_HALF_LENGTH, 2 * TABLE_HALF_WIDTH, TABLE_HEIGHT + 0.002), white, 1.2, true);
     line(draw, [[-TABLE_HALF_LENGTH, TABLE_HEIGHT + 0.002, TABLE_DEPTH], [TABLE_HALF_LENGTH, TABLE_HEIGHT + 0.002, TABLE_DEPTH]], white, 0.8);
     polygon([[0, TABLE_HEIGHT, TABLE_DEPTH - TABLE_HALF_WIDTH - 0.15], [0, TABLE_HEIGHT, TABLE_DEPTH + TABLE_HALF_WIDTH + 0.15], [0, TABLE_HEIGHT + 0.1525, TABLE_DEPTH + TABLE_HALF_WIDTH + 0.15], [0, TABLE_HEIGHT + 0.1525, TABLE_DEPTH - TABLE_HALF_WIDTH - 0.15]], 'rgba(20,20,20,0.6)', '#f4f4f4');
     // The table of the umpire, and the listener in its chair.
-    polygon(rect(0, SIZE.ZC - 0.2, 1.2, 0.5, 0.72), colours.board, colours.edge);
-    listener(draw, 0, SIZE.ZC, SIZE.ZC + SIZE.B * 1.06);
+    polygon(rectangle(0, SIZE.centreAhead - 0.2, 1.2, 0.5, 0.72), colours.board, colours.edge);
+    listener(draw, 0, SIZE.centreAhead, SIZE.centreAhead + SIZE.halfAhead * 1.06);
   },
 });
 
