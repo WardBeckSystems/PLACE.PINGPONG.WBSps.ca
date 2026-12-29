@@ -9,7 +9,7 @@
  *   how tall it stands        How loud (flat = OFF … +10 decibels).
  *
  * Home positions: the two players at the ends of the table, the umpire, the coaches, then the crowd around the
- * barriers. The TAP mixes (PLACE.STAGE.WBSps.ca/rust/venues, /api/pingpong) to wbs-pingpong-mix. The rack, the faces
+ * barriers. The TAP mixes (SUB MODULE - PLACE.STAGE.WBSps.ca/rust/venues, /api/pingpong) to wbs-pingpong-mix. The rack, the faces
  * and the hand are the venue kit (src/modules/venue, with sport.ts, the common part of the sports). This file is the
  * place.
  *
